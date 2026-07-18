@@ -14,14 +14,14 @@ stanje uz transakcijski log za povijest operacija.
 
 ## Sadržaj
 
-- [`1.c` — primitivna baza podataka](#1c--primitivna-baza-podataka)
-- [`2.c` — hex-viewer](#2c--hex-viewer)
+- [`baza.c` — primitivna baza podataka](#1c--primitivna-baza-podataka)
+- [`hex_viewer.c` — hex-viewer](#2c--hex-viewer)
 - [Kako se dva programa nadopunjuju](#kako-se-dva-programa-nadopunjuju)
 - [Tehnički detalji](#tehnički-detalji)
 
 ---
 
-## `1.c` — primitivna baza podataka
+## `baza.c` — primitivna baza podataka
 
 Program pohranjuje zapise fiksne veličine u binarnu datoteku `d.bin`, uz
 istovremeno bilježenje svih operacija u tekstualni log.
@@ -57,7 +57,7 @@ transakcija.
 ### Kompajliranje i pokretanje
 
 ```bash
-gcc 1.c -o baza
+gcc baza.c -o baza
 ./baza
 ```
 
@@ -92,7 +92,7 @@ na mjestu 0 nalazi se: A 45.000000
 
 ---
 
-## `2.c` — hex-viewer
+## `hex_viewer.c` — hex-viewer
 
 Program čita `N` podataka zadanog tipa iz binarne datoteke, počevši na zadanom
 bajtu, i ispisuje ih u čitljivom obliku. Time se rješava nedostatak binarnih
@@ -116,7 +116,7 @@ podataka veći od jedan, podaci se razdvajaju razmakom.
 ### Kompajliranje i pokretanje
 
 ```bash
-gcc 2.c -o viewer
+gcc hex_viewer.c -o viewer
 ./viewer d.bin 0 6 c
 ```
 
@@ -137,7 +137,7 @@ Uz `d.bin` napravljen dodavanjem `Aaaaa, 42` i `Bbbbb, 43`:
 
 ## Kako se dva programa nadopunjuju
 
-`1.c` zapisuje strukture u `d.bin` u sirovom binarnom obliku. `2.c` čita te iste
+`baza.c` zapisuje strukture u `d.bin` u sirovom binarnom obliku. `hex_viewer.c` čita te iste
 bajtove i interpretira ih prema zadanom tipu. Zajedno pokazuju obje strane rada s
 binarnim podacima: kako se zapisuju i kako se čitaju.
 
@@ -175,7 +175,7 @@ Isti bajtovi, različita interpretacija — upravo to je bit binarnog zapisa.
 
 ```
 .
-├── 1.c         # primitivna baza podataka
-├── 2.c         # hex-viewer
+├── baza.c         # primitivna baza podataka
+├── hex_viewer.c         # hex-viewer
 └── README.md
 ```
