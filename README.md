@@ -14,8 +14,8 @@ stanje uz transakcijski log za povijest operacija.
 
 ## Sadržaj
 
-- [`baza.c` — primitivna baza podataka](#1c--primitivna-baza-podataka)
-- [`hex_viewer.c` — hex-viewer](#2c--hex-viewer)
+- [`baza.c` — primitivna baza podataka](#bazac--primitivna-baza-podataka)
+- [`hex_viewer.c` — hex-viewer](#hex_viewerc--hex-viewer)
 - [Kako se dva programa nadopunjuju](#kako-se-dva-programa-nadopunjuju)
 - [Tehnički detalji](#tehnički-detalji)
 
