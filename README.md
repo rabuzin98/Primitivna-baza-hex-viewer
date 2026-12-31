@@ -63,7 +63,7 @@ gcc baza.c -o baza
 
 ### Primjer
 
-Ulaz:
+Ulaz (prazna baza, bez postojeće datoteke `d.bin`):
 
 ```
 a A, 42
