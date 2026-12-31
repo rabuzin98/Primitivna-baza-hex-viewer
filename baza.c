@@ -16,7 +16,7 @@ int main(){
     size_t t, l, p, z, g;
     unsigned long j;
     int s;
-    record r;
+    record r = {0};
 
     time_t rawtime;
     struct tm * timeinfo;
